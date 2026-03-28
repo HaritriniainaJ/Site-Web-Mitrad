@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 224 53% 4%;
+    --foreground: 210 40% 96%;
+    --card: 225 50% 6%;
+    --card-foreground: 210 40% 96%;
+    --popover: 225 50% 6%;
+    --popover-foreground: 210 40% 96%;
+    --primary: 216 100% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 222 50% 10%;
+    --secondary-foreground: 210 40% 96%;
+    --muted: 222 30% 14%;
+    --muted-foreground: 220 15% 55%;
+    --accent: 191 100% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 222 40% 15%;
+    --input: 222 40% 18%;
+    --ring: 216 100% 50%;
+    --radius: 0.75rem;
+    --sidebar-background: 224 53% 4%;
+    --sidebar-foreground: 210 40% 96%;
+    --sidebar-primary: 216 100% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 222 50% 10%;
+    --sidebar-accent-foreground: 210 40% 96%;
+    --sidebar-border: 222 40% 15%;
+    --sidebar-ring: 216 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/[0.03] backdrop-blur-xl border border-white/[0.08] rounded-xl;
+  }
+  .glass-strong {
+    @apply bg-white/[0.06] backdrop-blur-2xl border border-white/[0.12] rounded-xl;
+  }
+  .glow-primary {
+    box-shadow: 0 0 30px hsla(216, 100%, 50%, 0.25), 0 0 60px hsla(216, 100%, 50%, 0.1);
+  }
+  .glow-accent {
+    box-shadow: 0 0 30px hsla(191, 100%, 50%, 0.2);
+  }
+  .glow-border {
+    box-shadow: 0 0 20px hsla(216, 100%, 50%, 0.15), inset 0 0 20px hsla(216, 100%, 50%, 0.05);
+  }
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[hsl(216,100%,50%)] to-[hsl(191,100%,50%)];
+  }
+  .btn-glow {
+    @apply bg-gradient-to-r from-[hsl(216,100%,50%)] to-[hsl(202,100%,50%)] text-white font-semibold rounded-xl px-8 py-4 transition-all duration-300;
+    box-shadow: 0 0 20px hsla(216, 100%, 50%, 0.3);
+  }
+  .btn-glow:hover {
+    box-shadow: 0 0 40px hsla(216, 100%, 50%, 0.5), 0 0 80px hsla(216, 100%, 50%, 0.2);
+    transform: translateY(-2px);
+  }
+  .btn-outline-glow {
+    @apply border border-[hsl(216,100%,50%)] text-[hsl(216,100%,50%)] font-semibold rounded-xl px-8 py-4 transition-all duration-300 bg-transparent;
+  }
+  .btn-outline-glow:hover {
+    @apply bg-[hsl(216,100%,50%)]/10;
+    box-shadow: 0 0 30px hsla(216, 100%, 50%, 0.2);
+  }
+  .card-hover {
+    @apply transition-all duration-500;
+  }
+  .card-hover:hover {
+    box-shadow: 0 0 30px hsla(216, 100%, 50%, 0.2);
+    border-color: hsla(216, 100%, 50%, 0.3);
+    transform: translateY(-4px);
+  }
+  .section-padding {
+    @apply py-24 md:py-32 px-4 md:px-8;
+  }
+}
+
+@layer utilities {
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+  }
+  @keyframes float-delayed {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+  @keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  @keyframes marquee-reverse {
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(0); }
+  }
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 5px hsla(216, 100%, 50%, 0.3); }
+    50% { box-shadow: 0 0 20px hsla(216, 100%, 50%, 0.6); }
+  }
+  @keyframes particle-drift {
+    0% { transform: translateY(0) translateX(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-100vh) translateX(50px); opacity: 0; }
+  }
+  .animate-float {
+    animation: float 4s ease-in-out infinite;
+  }
+  .animate-float-delayed {
+    animation: float-delayed 5s ease-in-out infinite 1s;
+  }
+  .animate-shimmer {
+    background-size: 200% auto;
+    animation: shimmer 3s linear infinite;
+  }
+  .animate-marquee {
+    animation: marquee 30s linear infinite;
+  }
+  .animate-marquee-reverse {
+    animation: marquee-reverse 30s linear infinite;
+  }
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+}
